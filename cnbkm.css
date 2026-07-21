@@ -1,0 +1,387 @@
+/* ---------- Общие настройки ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Segoe UI, Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at top, #54208d 0%, #22053d 45%, #060606 100%);
+
+    color: white;
+}
+
+/* ---------- Игровое окно ---------- */
+
+.game-container {
+
+    width: 750px;
+
+    padding: 35px;
+
+    border-radius: 25px;
+
+    border: 3px solid gold;
+
+    background: rgba(20, 20, 35, .92);
+
+    box-shadow:
+        0 0 25px gold,
+        0 0 80px rgba(255, 215, 0, .2);
+
+    text-align: center;
+}
+
+/* ---------- Заголовок ---------- */
+
+.title {
+
+    font-size: 56px;
+
+    color: gold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 30px;
+
+    text-shadow:
+        0 0 15px gold,
+        0 0 40px orange;
+}
+
+/* ---------- Верхняя панель ---------- */
+
+.top-panel {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 35px;
+}
+
+.card {
+
+    flex: 1;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    border: 2px solid gold;
+
+    background: #141425;
+
+    box-shadow: 0 0 15px rgba(255, 215, 0, .25);
+}
+
+.card span {
+
+    color: #bbbbbb;
+
+    font-size: 16px;
+}
+
+.card h2 {
+
+    margin-top: 10px;
+
+    font-size: 34px;
+
+    color: #00ff73;
+}
+
+/* ---------- Барабаны ---------- */
+
+.slots {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    margin: 35px 0;
+}
+
+.slot {
+
+    width: 130px;
+
+    height: 130px;
+
+    border-radius: 18px;
+
+    border: 3px solid gold;
+
+    background:
+        linear-gradient(#ffffff, #dddddd);
+
+    color: black;
+
+    font-size: 72px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    box-shadow:
+        inset 0 0 20px rgba(255, 255, 255, .6),
+        0 0 20px gold;
+
+    transition: .25s;
+}
+
+.slot:hover {
+
+    transform: scale(1.06);
+}
+
+/* ---------- Анимация вращения ---------- */
+
+.slot.spinning {
+
+    animation: spin .08s linear infinite;
+}
+
+@keyframes spin {
+
+    0% {
+
+        transform: translateY(-6px);
+
+    }
+
+    50% {
+
+        transform: translateY(6px);
+
+    }
+
+    100% {
+
+        transform: translateY(-6px);
+
+    }
+
+}
+
+/* ---------- Победа ---------- */
+
+.slot.win {
+
+    animation: win .45s infinite alternate;
+}
+
+@keyframes win {
+
+    from {
+
+        transform: scale(1);
+
+        box-shadow: 0 0 15px gold;
+
+    }
+
+    to {
+
+        transform: scale(1.12);
+
+        box-shadow:
+            0 0 30px gold,
+            0 0 60px orange;
+
+    }
+
+}
+
+/* ---------- Кнопки ---------- */
+
+.bet-controls {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin: 30px 0;
+}
+
+button {
+
+    border: none;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: .25s;
+
+    font-size: 18px;
+}
+
+/* Крутить */
+
+#spin-btn {
+
+    padding: 18px 45px;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    color: white;
+
+    background:
+        linear-gradient(#ff4343, #b10000);
+
+    box-shadow: 0 0 20px red;
+}
+
+#spin-btn:hover {
+
+    transform: scale(1.08);
+
+    box-shadow: 0 0 40px red;
+}
+
+#spin-btn:disabled {
+
+    opacity: .5;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+/* +/- */
+
+#AddMoney-btn,
+#minusmoney-btn {
+
+    width: 65px;
+
+    height: 65px;
+
+    font-size: 28px;
+
+    color: white;
+
+    background: #20355e;
+}
+
+#AddMoney-btn:hover,
+#minusmoney-btn:hover {
+
+    background: #31549b;
+
+    transform: scale(1.08);
+}
+
+/* ---------- Сообщение ---------- */
+
+.result {
+
+    min-height: 40px;
+
+    margin: 25px 0;
+
+    font-size: 28px;
+
+    color: gold;
+
+    text-shadow: 0 0 12px gold;
+}
+
+/* ---------- Статистика ---------- */
+
+.stats {
+
+    display: flex;
+
+    justify-content: space-around;
+
+    margin-top: 30px;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    background: #11111d;
+}
+
+.stats small {
+
+    color: #aaaaaa;
+}
+
+.stats p {
+
+    margin-top: 8px;
+
+    font-size: 24px;
+
+    color: #00ff73;
+}
+
+/* ---------- Удалить сохранение ---------- */
+
+#delete-save-btn {
+
+    margin-top: 25px;
+
+    padding: 12px 24px;
+
+    background: #5d1a1a;
+
+    color: white;
+}
+
+#delete-save-btn:hover {
+
+    background: #9b2626;
+}
+
+/* ---------- Телефон ---------- */
+
+@media(max-width:800px) {
+
+    .game-container {
+
+        width: 95%;
+    }
+
+    .slots {
+
+        gap: 10px;
+    }
+
+    .slot {
+
+        width: 90px;
+        height: 90px;
+        font-size: 50px;
+    }
+
+    .top-panel {
+
+        flex-direction: column;
+    }
+
+}
